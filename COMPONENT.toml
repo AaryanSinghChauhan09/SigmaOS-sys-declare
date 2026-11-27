@@ -1,0 +1,8 @@
+[component]
+name = "sys-declare"
+version = "0.1.0"
+category = "config"
+description = "Declarative system configuration with diff-and-apply"
+maintainer = "AaryanSinghChauhan09"
+license = "GPL-3.0-or-later"
+rolling = true
