@@ -1,7 +1,6 @@
 //! SigmaOS Sys-Declare
 //!
 //! Declarative system configuration with diff-and-apply semantics.
-//! Inspired by NixOS-style declarations but attributed entirely to SigmaOS.
 //! Callers describe a desired `SystemSpec`; the engine diffs against current
 //! state and produces a `DiffPlan` listing only the changes required.
 #![forbid(unsafe_code)]
@@ -130,6 +129,26 @@ pub fn diff(current: &SystemSpec, desired: &SystemSpec) -> DiffPlan {
     DiffPlan { changes }
 }
 
+/// Apply a `DiffPlan` to `current`, producing the resulting `SystemSpec`.
+pub fn apply(current: &SystemSpec, plan: &DiffPlan) -> SystemSpec {
+    let mut next = current.clone();
+    for change in &plan.changes {
+        match change {
+            Change::Install(spec) => next.add(spec.clone()),
+            Change::Remove(name) => {
+                next.components.remove(name);
+            }
+            Change::Update { desired, .. } => next.add(desired.clone()),
+            Change::SetEnabled { name, enabled } => {
+                if let Some(c) = next.components.get_mut(name) {
+                    c.enabled = *enabled;
+                }
+            }
+        }
+    }
+    next
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -210,5 +229,41 @@ mod tests {
     fn test_validate_empty_version_rejected_aaa() {
         let spec = comp("sigma-pkg", "", true);
         assert!(matches!(validate_spec(&spec), Err(DeclareError::EmptyVersion(_))));
+    }
+
+    // Arrange: current has old/extra components, desired has updated/new ones
+    // Act: plan = diff(&current, &desired); next = apply(&current, &plan)
+    // Assert: diff(&next, &desired) is empty (idempotent convergence)
+    #[test]
+    fn test_apply_reaches_idempotent_desired_state_aaa() {
+        let mut current = SystemSpec::new();
+        current.add(comp("sigma-kernel", "6.10.0", true));
+        current.add(comp("legacy-svc", "1.0.0", true));
+
+        let mut desired = SystemSpec::new();
+        desired.add(comp("sigma-kernel", "6.11.0", true));
+        desired.add(comp("sigma-pf", "0.1.0", true));
+
+        let plan = diff(&current, &desired);
+        let next = apply(&current, &plan);
+        assert!(diff(&next, &desired).is_empty());
+        assert!(next.get("legacy-svc").is_none());
+        assert_eq!(next.get("sigma-pf").map(|s| s.version.as_str()), Some("0.1.0"));
+    }
+
+    // Arrange: component enabled state toggled
+    // Act: apply SetEnabled plan
+    // Assert: enabled flag updated without altering version
+    #[test]
+    fn test_apply_set_enabled_aaa() {
+        let mut current = SystemSpec::new();
+        current.add(comp("sigma-audit", "0.1.0", false));
+        let mut desired = SystemSpec::new();
+        desired.add(comp("sigma-audit", "0.1.0", true));
+
+        let plan = diff(&current, &desired);
+        let next = apply(&current, &plan);
+        assert_eq!(next.get("sigma-audit").map(|s| s.enabled), Some(true));
+        assert!(diff(&next, &desired).is_empty());
     }
 }
