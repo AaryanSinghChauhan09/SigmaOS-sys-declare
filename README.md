@@ -12,6 +12,23 @@ Only the deltas are applied — idempotent, atomic, and rollback-safe.
 2. Call `diff(current, desired)` → `DiffPlan`.
 3. Apply each `Change` in order.
 
+
+## Commands
+
+```sh
+usage: sigma-declare <command> [args]
+commands:
+  add <name> <version> [enabled] [key=value...]
+  remove <name>
+  list
+  get <name>
+  validate <name>
+  diff <desired-spec.json>      show changes needed to reach desired state
+  apply <desired-spec.json>     apply the diff to current state
+```
+
+Run `sigma-declare --help` (or with no arguments) for usage.
+
 ## See Also
 
 - [SigmaOS-rollback](https://github.com/AaryanSinghChauhan09/SigmaOS-rollback)
