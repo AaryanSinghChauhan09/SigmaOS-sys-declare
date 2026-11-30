@@ -50,7 +50,10 @@ pub enum Change {
     /// Remove a component that is absent from desired state.
     Remove(String),
     /// Update a component whose version or params differ.
-    Update { name: String, desired: ComponentSpec },
+    Update {
+        name: String,
+        desired: ComponentSpec,
+    },
     /// Enable or disable a component.
     SetEnabled { name: String, enabled: bool },
 }
@@ -210,7 +213,9 @@ mod tests {
         desired.add(comp("sigma-rollback", "2.0.0", true));
         let plan = diff(&current, &desired);
         assert_eq!(plan.len(), 1);
-        assert!(matches!(&plan.changes[0], Change::Update { name, .. } if name == "sigma-rollback"));
+        assert!(
+            matches!(&plan.changes[0], Change::Update { name, .. } if name == "sigma-rollback")
+        );
     }
 
     // Arrange: validate_spec with empty name
@@ -228,7 +233,10 @@ mod tests {
     #[test]
     fn test_validate_empty_version_rejected_aaa() {
         let spec = comp("sigma-pkg", "", true);
-        assert!(matches!(validate_spec(&spec), Err(DeclareError::EmptyVersion(_))));
+        assert!(matches!(
+            validate_spec(&spec),
+            Err(DeclareError::EmptyVersion(_))
+        ));
     }
 
     // Arrange: current has old/extra components, desired has updated/new ones
@@ -248,7 +256,10 @@ mod tests {
         let next = apply(&current, &plan);
         assert!(diff(&next, &desired).is_empty());
         assert!(next.get("legacy-svc").is_none());
-        assert_eq!(next.get("sigma-pf").map(|s| s.version.as_str()), Some("0.1.0"));
+        assert_eq!(
+            next.get("sigma-pf").map(|s| s.version.as_str()),
+            Some("0.1.0")
+        );
     }
 
     // Arrange: component enabled state toggled

@@ -14,7 +14,9 @@ fn state_path() -> PathBuf {
     let base = env::var_os("XDG_STATE_HOME")
         .map(PathBuf::from)
         .unwrap_or_else(|| {
-            let mut p = env::var_os("HOME").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("/tmp"));
+            let mut p = env::var_os("HOME")
+                .map(PathBuf::from)
+                .unwrap_or_else(|| PathBuf::from("/tmp"));
             p.push(".local/state");
             p
         });
@@ -76,7 +78,9 @@ fn main() {
         match args[0].as_str() {
             "add" => {
                 if args.len() < 3 {
-                    return Err("usage: sigma-declare add <name> <version> [enabled] [key=value...]".into());
+                    return Err(
+                        "usage: sigma-declare add <name> <version> [enabled] [key=value...]".into(),
+                    );
                 }
                 let mut params = BTreeMap::new();
                 let mut enabled = true;
@@ -86,10 +90,17 @@ fn main() {
                     } else if let Some((k, v)) = a.split_once('=') {
                         params.insert(k.to_string(), v.to_string());
                     } else {
-                        return Err(format!("invalid arg '{a}' (want enabled|disabled|key=value)"));
+                        return Err(format!(
+                            "invalid arg '{a}' (want enabled|disabled|key=value)"
+                        ));
                     }
                 }
-                let cs = ComponentSpec { name: args[1].clone(), version: args[2].clone(), enabled, params };
+                let cs = ComponentSpec {
+                    name: args[1].clone(),
+                    version: args[2].clone(),
+                    enabled,
+                    params,
+                };
                 validate_spec(&cs).map_err(|e| e.to_string())?;
                 spec.add(cs);
                 save(&spec)?;
@@ -101,7 +112,11 @@ fn main() {
                 }
                 // rebuild without the component
                 let mut next = SystemSpec::new();
-                let names: Vec<String> = spec.component_names().iter().map(|s| s.to_string()).collect();
+                let names: Vec<String> = spec
+                    .component_names()
+                    .iter()
+                    .map(|s| s.to_string())
+                    .collect();
                 for n in names {
                     if n != args[1] {
                         if let Some(c) = spec.get(&n) {
@@ -116,7 +131,12 @@ fn main() {
             "list" => {
                 for n in spec.component_names() {
                     let c = spec.get(n).unwrap();
-                    println!("{} {} {}", if c.enabled { "*" } else { " " }, c.name, c.version);
+                    println!(
+                        "{} {} {}",
+                        if c.enabled { "*" } else { " " },
+                        c.name,
+                        c.version
+                    );
                 }
             }
             "get" => {
