@@ -4,3 +4,7 @@
 - Keep `diff()` pure (no side-effects) — agents must not add I/O to it.
 - 6+ AAA tests minimum.
 - No references to nixos, nix-env, or any foreign distro in public APIs.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-sys-declare-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
