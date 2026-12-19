@@ -1,6 +1,6 @@
 ---
 name: sigmaos-sys-declare-maintenance
-description: Maintain SigmaOS-sys-declare (system): Declarative system configuration with diff-and-apply
+description: "Maintain SigmaOS-sys-declare (system): Declarative system configuration with diff-and-apply"
 ---
 
 # SigmaOS-sys-declare Maintenance & Parity Skill
