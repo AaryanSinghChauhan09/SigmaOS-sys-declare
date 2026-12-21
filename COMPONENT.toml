@@ -6,3 +6,6 @@ description = "Declarative system configuration with diff-and-apply"
 maintainer = "AaryanSinghChauhan09"
 license = "GPL-3.0-or-later"
 rolling = true
+
+[maturity]
+status = "implemented"
