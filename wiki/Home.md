@@ -4,7 +4,7 @@ Declarative system configuration with diff-and-apply
 
 ## Overview
 
-`SigmaOS-sys-declare` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-sys-declare` — Declarative system configuration with diff-and-apply. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
