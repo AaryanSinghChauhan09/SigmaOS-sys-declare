@@ -6,7 +6,7 @@ Declarative system configuration with diff-and-apply
 
 SigmaOS-sys-declare is a SigmaOS component. **Category:** config
 
-**Provides:** (none declared)
+**Provides:** `sigma-declare`, `sigmaos-sys-declare`
 
 **Depends on:** (none)
 
