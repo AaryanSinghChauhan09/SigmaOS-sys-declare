@@ -31,6 +31,6 @@ Run `sigma-declare --help` (or with no arguments) for usage.
 
 ## See Also
 
-- [SigmaOS-rollback](https://github.com/AaryanSinghChauhan09/SigmaOS-rollback)
-- [SigmaOS-config-system](https://github.com/AaryanSinghChauhan09/SigmaOS-config-system)
-- [SigmaOS-pkg-core](https://github.com/AaryanSinghChauhan09/SigmaOS-pkg-core)
+- [SigmaOS-rollback](https://github.com/AaryanSinghChauhan09/SigmaOS-rollback) — System rollback: BTRFS snapshot management, pre-update snapshots, restore on failure
+- [SigmaOS-config-system](https://github.com/AaryanSinghChauhan09/SigmaOS-config-system) — SigmaOS declarative configuration system
+- [SigmaOS-pkg-core](https://github.com/AaryanSinghChauhan09/SigmaOS-pkg-core) — Package format core — name/version validation, dependency parsing, version-constraint matching
