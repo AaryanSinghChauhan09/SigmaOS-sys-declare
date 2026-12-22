@@ -5,6 +5,15 @@
 - 6+ AAA tests minimum.
 - No references to nixos, nix-env, or any foreign distro in public APIs.
 
+## Build & Test
+
+```sh
+cargo build
+cargo test
+cargo clippy -- -D warnings
+cargo fmt --check
+```
+
 ## Repository Skill
 
 - Read `.agents/skills/sigmaos-sys-declare-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
