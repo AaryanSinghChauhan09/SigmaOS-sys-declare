@@ -3,7 +3,7 @@ name = "sigmaos_sys_declare"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS Sys-Declare — declarative system configuration with diff-and-apply semantics"
+description = "Declarative system configuration with diff-and-apply"
 
 [lib]
 path = "src/lib.rs"
