@@ -1,7 +1,7 @@
 [component]
 name = "SigmaOS-sys-declare"
 version = "0.1.0"
-category = "config"
+category = "System Services"
 description = "Declarative system configuration with diff-and-apply"
 maintainer = "AaryanSinghChauhan09"
 language = "rust"
