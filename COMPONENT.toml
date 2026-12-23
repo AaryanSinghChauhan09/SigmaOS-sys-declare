@@ -1,5 +1,5 @@
 [component]
-name = "sys-declare"
+name = "SigmaOS-sys-declare"
 version = "0.1.0"
 category = "config"
 description = "Declarative system configuration with diff-and-apply"
